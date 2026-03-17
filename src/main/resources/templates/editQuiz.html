@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Quiz</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    }
+
+    body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#000428,#004e92,#000428);
+    background-size:300% 300%;
+    animation:bgMove 10s ease infinite;
+    color:white;
+    }
+
+    @keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+    }
+
+    /* Main editing panel */
+
+    .editor-container{
+    position:relative;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(18px);
+    padding:40px;
+    border-radius:15px;
+    width:420px;
+    border:1px solid rgba(255,255,255,0.1);
+    box-shadow:0 0 35px rgba(0,255,255,0.3);
+    animation:floatPanel 6s ease-in-out infinite;
+    }
+
+    /* Floating animation */
+
+    @keyframes floatPanel{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-8px);}
+    100%{transform:translateY(0);}
+    }
+
+    /* Heading */
+
+    h2{
+    font-family:'Orbitron',sans-serif;
+    text-align:center;
+    margin-bottom:25px;
+    color:#00f7ff;
+    letter-spacing:2px;
+    }
+
+    /* Labels */
+
+    label{
+    display:block;
+    margin-top:12px;
+    font-size:14px;
+    }
+
+    /* Inputs */
+
+    input{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border:none;
+    outline:none;
+    border-radius:8px;
+    background:rgba(255,255,255,0.1);
+    color:white;
+    transition:0.3s;
+    }
+
+    input:focus{
+    box-shadow:0 0 12px #00f7ff;
+    transform:scale(1.02);
+    }
+
+    /* Update Button */
+
+    button{
+    margin-top:20px;
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:linear-gradient(45deg,#00f7ff,#00ffa6,#9f00ff);
+    background-size:200% 200%;
+    animation:buttonGradient 5s ease infinite;
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+    }
+
+    @keyframes buttonGradient{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+    }
+
+    button:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 20px #00f7ff;
+    }
+
+  </style>
+
+</head>
+<body>
+
+<div class="editor-container">
+
+  <h2>Edit Quiz Question</h2>
+
+  <form th:action="@{/editQuiz}" method="post">
+
+    <input type="hidden" name="id" th:value="${question.id}" />
+
+    <label>Question:</label>
+    <input type="text" name="questionText" th:value="${question.questionText}" />
+
+    <label>Option A:</label>
+    <input type="text" name="optionA" th:value="${question.options[0]}" />
+
+    <label>Option B:</label>
+    <input type="text" name="optionB" th:value="${question.options[1]}" />
+
+    <label>Option C:</label>
+    <input type="text" name="optionC" th:value="${question.options[2]}" />
+
+    <label>Option D:</label>
+    <input type="text" name="optionD" th:value="${question.options[3]}" />
+
+    <label>Correct Answer:</label>
+    <input type="text" name="correctAnswer" th:value="${question.correctAnswer}" />
+
+    <button type="submit">Update Quiz</button>
+
+  </form>
+
+</div>
+
+</body>
+</html>

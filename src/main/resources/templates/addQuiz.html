@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Add Quiz</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    }
+
+    body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    padding:40px 0;
+    background:radial-gradient(circle at top,#1f1c2c,#0f2027,#000000);
+    color:white;
+    overflow-y:auto;
+    }
+
+    /* Animated glow background */
+
+    body::before{
+    content:"";
+    position:absolute;
+    width:600px;
+    height:600px;
+    background:radial-gradient(circle,#00f7ff33,transparent);
+    top:-200px;
+    left:-200px;
+    animation:moveGlow 8s infinite alternate;
+    }
+
+    body::after{
+    content:"";
+    position:absolute;
+    width:600px;
+    height:600px;
+    background:radial-gradient(circle,#9f00ff33,transparent);
+    bottom:-200px;
+    right:-200px;
+    animation:moveGlow 10s infinite alternate;
+    }
+
+    @keyframes moveGlow{
+    from{transform:translate(0,0);}
+    to{transform:translate(80px,80px);}
+    }
+
+    /* Container */
+
+    .container{
+    position:relative;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(18px);
+    padding:40px;
+    border-radius:15px;
+    width:420px;
+    border:1px solid rgba(255,255,255,0.1);
+    box-shadow:0 0 30px rgba(0,255,255,0.25);
+    margin-bottom:60px;
+    }
+
+    h2{
+    font-family:'Orbitron',sans-serif;
+    text-align:center;
+    margin-bottom:25px;
+    color:#00f7ff;
+    letter-spacing:2px;
+    }
+
+    label{
+    display:block;
+    margin-top:12px;
+    font-size:14px;
+    }
+
+    /* Inputs */
+
+    input{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border:none;
+    outline:none;
+    border-radius:8px;
+    background:rgba(255,255,255,0.1);
+    color:white;
+    transition:0.3s;
+    }
+
+    input:focus{
+    box-shadow:0 0 10px #00f7ff;
+    transform:scale(1.02);
+    }
+
+    /* Buttons */
+
+    button{
+    margin-top:18px;
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:linear-gradient(45deg,#00f7ff,#9f00ff);
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+    }
+
+    button:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 18px #00f7ff;
+    }
+
+    /* Quiz List Button */
+
+    .back-btn{
+    display:block;
+    text-align:center;
+    margin-top:15px;
+    padding:12px;
+    border-radius:8px;
+    background:linear-gradient(45deg,#ff4b5c,#ff7a18);
+    color:white;
+    font-weight:600;
+    text-decoration:none;
+    transition:0.3s;
+    }
+
+    .back-btn:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 18px #ff4b5c;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+  <h2>Add New Quiz Question</h2>
+
+  <form th:action="@{/addQuiz}" method="post">
+
+    <label>Question ID</label>
+    <input type="number" name="id" required>
+
+    <label>Question</label>
+    <input type="text" name="questionText" required>
+
+    <label>Option 1</label>
+    <input type="text" name="options" required>
+
+    <label>Option 2</label>
+    <input type="text" name="options" required>
+
+    <label>Option 3</label>
+    <input type="text" name="options" required>
+
+    <label>Option 4</label>
+    <input type="text" name="options" required>
+
+    <label>Correct Answer</label>
+    <input type="text" name="correctAnswer" required>
+
+    <button type="submit">Add Quiz</button>
+
+  </form>
+
+  <a class="back-btn" th:href="@{/quizList}">QuizList Page</a>
+
+</div>
+
+</body>
+</html>
+

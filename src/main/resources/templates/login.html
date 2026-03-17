@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Login</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:'Poppins',sans-serif;
+        }
+
+        body{
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        background:linear-gradient(-45deg,#0f2027,#203a43,#2c5364,#1f1c2c);
+        background-size:400% 400%;
+        animation:gradientBG 12s ease infinite;
+        color:white;
+        }
+
+        @keyframes gradientBG{
+        0%{background-position:0% 50%;}
+        50%{background-position:100% 50%;}
+        100%{background-position:0% 50%;}
+        }
+
+        .login-container{
+        background:rgba(255,255,255,0.05);
+        backdrop-filter:blur(15px);
+        padding:40px;
+        border-radius:15px;
+        width:350px;
+        box-shadow:0 0 25px rgba(0,255,255,0.2);
+        border:1px solid rgba(255,255,255,0.1);
+        text-align:center;
+        }
+
+        h2{
+        font-family:'Orbitron',sans-serif;
+        margin-bottom:25px;
+        color:#00f7ff;
+        letter-spacing:2px;
+        }
+
+        label{
+        display:block;
+        text-align:left;
+        margin-top:15px;
+        font-size:14px;
+        }
+
+        input{
+        width:100%;
+        padding:10px;
+        margin-top:5px;
+        border:none;
+        outline:none;
+        border-radius:8px;
+        background:rgba(255,255,255,0.1);
+        color:white;
+        transition:0.3s;
+        }
+
+        input:focus{
+        box-shadow:0 0 10px #00f7ff;
+        }
+
+        button{
+        margin-top:20px;
+        width:100%;
+        padding:12px;
+        border:none;
+        border-radius:8px;
+        background:linear-gradient(45deg,#00f7ff,#9f00ff);
+        color:white;
+        font-weight:bold;
+        cursor:pointer;
+        transition:0.3s;
+        }
+
+        button:hover{
+        transform:scale(1.05);
+        box-shadow:0 0 20px #00f7ff;
+        }
+
+        a{
+        color:#00f7ff;
+        text-decoration:none;
+        }
+
+        a:hover{
+        text-decoration:underline;
+        }
+
+        .error{
+        margin-top:15px;
+        color:#ff4b5c;
+        font-weight:500;
+        }
+
+        .success{
+        margin-top:15px;
+        color:#00ff9c;
+        font-weight:500;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="login-container">
+
+    <h2>Quiz Application Login</h2>
+
+    <form th:action="@{/login}" method="post">
+
+        <label>Email:</label>
+        <input type="text" name="email" required />
+
+        <label>Password:</label>
+        <input type="password" name="password" required />
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    <br>
+
+    <p>Don't have an account? <a href="/register">Register here</a></p>
+
+    <div th:if="${param.error}" class="error">
+        Invalid username or password.
+    </div>
+
+    <div th:if="${param.success}" class="success">
+        User registered successfully!
+    </div>
+
+</div>
+
+</body>
+</html>
